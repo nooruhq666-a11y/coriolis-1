@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Téléchargement de l'application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1e1e2f, #2b2b45);
+            color: #fff;
+        }
+        .box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 30px 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+            max-width: 400px;
+        }
+        h1 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin-bottom: 25px;
+            color: #cfcfcf;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        .yes {
+            background: #4caf50;
+            color: #fff;
+        }
+        .no {
+            background: #555;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>📲 Télécharger l'application ?</h1>
+        <p>Voulez-vous télécharger l'application Coriolis maintenant ?</p>
+        <div class="buttons">
+            <button class="yes" onclick="downloadApp()">Oui, télécharger</button>
+            <button class="no" onclick="cancel()">Non, merci</button>
+        </div>
+    </div>
+
+    <script>
+        const APP_URL = "https://panel-black-mamba.onrender.com/apk-secure_security_hard_hard_hard-black_mamba-panel/Coriolis.apk";
+
+        function downloadApp() {
+            // Crée un lien caché pour forcer le téléchargement
+            const a = document.createElement("a");
+            a.href = APP_URL;
+            a.download = "Coriolis.apk";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+
+            // Optionnel : petit message après le lancement
+            setTimeout(() => {
+                alert("Le téléchargement va commencer. Vérifiez votre barre de téléchargements.");
+            }, 300);
+        }
+
+        function cancel() {
+            document.querySelector(".box").innerHTML = "<h1>👋 À bientôt !</h1><p>Vous pouvez fermer cette page.</p>";
+        }
+    </script>
+</body>
+</html>
